@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
 import { Header } from './components/header/header';
 import { RouterOutlet } from '@angular/router';
+import { ToastComponent } from './components/toast/toast.component';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, RouterOutlet],
+  imports: [Header, RouterOutlet, ToastComponent],
   template: `
-    <div class="min-h-screen flex flex-col">
-      <app-header />
-      <main class="flex-1">
-        <router-outlet />
-      </main>
-    </div>
+    <app-header />
+    <main class="min-h-screen">
+      <router-outlet />
+    </main>
+    <app-toast />
   `,
 
   styles: [],

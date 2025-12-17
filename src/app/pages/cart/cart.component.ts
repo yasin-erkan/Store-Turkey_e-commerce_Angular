@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CartService } from '../../services/cart.service';
 import { CartItemComponent } from './cart-item/cart-item.component';
 
 @Component({
   selector: 'app-cart',
-  imports: [CartItemComponent],
+  imports: [CartItemComponent, RouterLink],
   template: `
     <div class="bg-gradient-to-br from-gray-50 to-gray-100 py-12 md:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -36,7 +37,7 @@ import { CartItemComponent } from './cart-item/cart-item.component';
               <h3 class="text-xl font-bold mb-4 text-gray-800">Order Summary</h3>
               <div class="space-y-3 mb-6">
                 <div class="flex justify-between text-gray-600">
-                  <span>Items ({{ cartService.cart().length }})</span>
+                  <span>Items ({{ cartService.totalItems() }})</span>
                   <span>{{ '$' + cartService.totalPrice() }}</span>
                 </div>
                 <div class="border-t pt-3">
@@ -46,11 +47,12 @@ import { CartItemComponent } from './cart-item/cart-item.component';
                   </div>
                 </div>
               </div>
-              <button
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+              <a
+                routerLink="/checkout"
+                class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-center"
               >
                 Checkout
-              </button>
+              </a>
             </div>
           </div>
         </div>
